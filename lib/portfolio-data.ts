@@ -1,3 +1,17 @@
+export interface ExperienceEntry {
+  id: number;
+  title: string;
+  company: string;
+  period: string;
+  type: string;
+  description: string[];
+  skills: string[];
+  photos?: { src: string; alt: string }[];
+  photoCaption?: string;
+  /** Shown as a small line at the end of the page instead of a full card. */
+  compact?: boolean;
+}
+
 export const ROHAN_DATA = {
   about: {
     title: "About Me",
@@ -304,6 +318,38 @@ export const ROHAN_DATA = {
 
   experience: [
     {
+      id: 7,
+      title: "AI Engineering Intern",
+      company: "Optimist",
+      period: "Dec 2026 - Present",
+      type: "Internship",
+      description: [
+        "Integrating AI into Optimist's ACs, as part of its IoT and AI integration work, including predictive maintenance that flags a failing part before it breaks down",
+        "Built an LLM assistant that answers AC questions only from sourced product facts, in English, Hindi and Hinglish, and passes complaints, safety and refund cases to a person",
+        "Built a technician training app that estimates what each technician knows with Bayesian knowledge tracing and picks the next question",
+        "Built a Python lead engine on GitHub Actions that collects businesses from Google Maps, enriches them from their websites, removes repeats and scores every account",
+      ],
+      skills: [
+        "Predictive Maintenance",
+        "IoT + AI Integration",
+        "LLM Integration",
+        "LLM Evaluation",
+        "Python",
+        "GitHub Actions",
+      ],
+      photos: [
+        {
+          src: "/experience/optimist-team-standing.jpg",
+          alt: "The Optimist team standing beside the office Christmas tree",
+        },
+        {
+          src: "/experience/optimist-team-tree.jpg",
+          alt: "The Optimist team gathered around the office Christmas tree with gifts",
+        },
+      ],
+      photoCaption: "With the Optimist team, Christmas 2026",
+    },
+    {
       id: 1,
       title: "Project Administrator & Technical Mentor",
       company: "Elite Coders",
@@ -344,26 +390,6 @@ export const ROHAN_DATA = {
         "Dashboard Engineering",
         "AI Assessment",
         "Telemetry",
-      ],
-    },
-    {
-      id: 3,
-      title: "AI/ML Research Intern",
-      company: "Destiny Solutions",
-      period: "Jun 2025 - Oct 2025",
-      type: "Internship",
-      description: [
-        "Conducted R&D on deep learning computer vision architectures for healthcare diagnostics",
-        "Collaborated with backend engineering teams to integrate ML microservices via REST endpoints",
-        "Implemented data augmentation and normalization pipelines on high-dimensional clinical datasets",
-        "Participated in agile sprint reviews and architecture design reviews",
-      ],
-      skills: [
-        "Machine Learning",
-        "Computer Vision",
-        "Data Preprocessing",
-        "Model Optimization",
-        "FastAPI",
       ],
     },
     {
@@ -421,7 +447,28 @@ export const ROHAN_DATA = {
       ],
       skills: ["FastAPI", "PowerBI", "OpenCV", "Pandas", "ETL Pipelines"],
     },
-  ],
+    {
+      id: 3,
+      title: "AI/ML Research Intern",
+      company: "Destiny Solutions",
+      period: "Jun 2025 - Oct 2025",
+      type: "Internship",
+      compact: true,
+      description: [
+        "Conducted R&D on deep learning computer vision architectures for healthcare diagnostics",
+        "Collaborated with backend engineering teams to integrate ML microservices via REST endpoints",
+        "Implemented data augmentation and normalization pipelines on high-dimensional clinical datasets",
+        "Participated in agile sprint reviews and architecture design reviews",
+      ],
+      skills: [
+        "Machine Learning",
+        "Computer Vision",
+        "Data Preprocessing",
+        "Model Optimization",
+        "FastAPI",
+      ],
+    },
+  ] as ExperienceEntry[],
 
   skills: {
     technical: [

@@ -1,5 +1,6 @@
 import { ROHAN_DATA } from "@/lib/portfolio-data";
 import { Briefcase } from "lucide-react";
+import Image from "next/image";
 
 export const metadata = {
   title: "Experience - Rohan Gaikwad",
@@ -7,7 +8,8 @@ export const metadata = {
 };
 
 export default function Experience() {
-  const { experience } = ROHAN_DATA;
+  const experience = ROHAN_DATA.experience.filter((job) => !job.compact);
+  const earlier = ROHAN_DATA.experience.filter((job) => job.compact);
 
   const getTypeColor = (type: string) => {
     switch (type) {
@@ -87,6 +89,32 @@ export default function Experience() {
                   </span>
                 </div>
 
+                {/* Photos */}
+                {job.photos && (
+                  <figure className="mt-8">
+                    <div className="grid gap-4 md:grid-cols-2">
+                      {job.photos.map((photo) => (
+                        <a key={photo.src} href={photo.src} target="_blank">
+                          <Image
+                            src={photo.src}
+                            alt={photo.alt}
+                            width={1600}
+                            height={1200}
+                            quality={95}
+                            sizes="(min-width: 768px) 420px, 90vw"
+                            className="h-auto w-full rounded-2xl border border-border"
+                          />
+                        </a>
+                      ))}
+                    </div>
+                    {job.photoCaption && (
+                      <figcaption className="mt-3 font-mono text-xs text-text-tertiary">
+                        {job.photoCaption}
+                      </figcaption>
+                    )}
+                  </figure>
+                )}
+
                 {/* Description */}
                 <div className="mt-8">
                   <ul className="space-y-4">
@@ -130,7 +158,7 @@ export default function Experience() {
               { label: "Total XP", value: "1.5+ Years" },
               { label: "Roles", value: "Dev & Mentor" },
               { label: "Focus", value: "AI & Fullstack" },
-              { label: "Current", value: "Open Source" },
+              { label: "Current", value: "AI at Optimist" },
             ].map((item, index) => (
               <div key={index} className="space-y-2">
                 <p className="font-mono text-xs uppercase text-accent tracking-widest font-bold">
@@ -143,6 +171,17 @@ export default function Experience() {
             ))}
           </div>
         </div>
+
+        {/* Earlier roles */}
+        {earlier.length > 0 && (
+          <div className="mt-10 font-mono text-xs text-text-tertiary">
+            {earlier.map((job) => (
+              <p key={job.id}>
+                Earlier: {job.title}, {job.company} ({job.period})
+              </p>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
