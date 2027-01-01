@@ -7,30 +7,6 @@ export default function GitHubShowcase() {
 
   return (
     <div className="w-full space-y-12">
-      {/* Banner */}
-      <div className="glass-card p-6 overflow-hidden hover-lift">
-        <Image
-          src="https://github.com/RohanExploit/RohanExploit/blob/main/banner.png?raw=true"
-          alt="Rohan Exploit Banner"
-          width={1200}
-          height={300}
-          className="w-full h-auto rounded-lg"
-          unoptimized
-        />
-      </div>
-
-      {/* Typing Animation */}
-      <div className="glass-card p-6 flex justify-center items-center hover-lift">
-        <Image
-          src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=32&duration=3000&pause=1000&color=39FF14&center=true&vCenter=true&width=700&lines=System.out.println(%22Rohan+Gaikwad%22)%3B;Security+Enthusiast;Full+Stack+Developer;DevSecOps+Learner"
-          alt="Typing Animation"
-          width={700}
-          height={60}
-          className="w-full h-auto"
-          unoptimized
-        />
-      </div>
-
       {/* Social Badges */}
       <div className="glass-card p-8 hover-lift">
         <h3 className="font-mono text-xl font-bold text-accent mb-6 flex items-center gap-2">
@@ -38,19 +14,6 @@ export default function GitHubShowcase() {
           Connect With Me
         </h3>
         <div className="flex flex-wrap gap-3 justify-center sm:justify-start">
-          <a
-            href="https://discord.gg/Rohan_exploit"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              src="https://img.shields.io/badge/Discord-%237289DA.svg?logo=discord&logoColor=white"
-              alt="Discord"
-              width={100}
-              height={28}
-              unoptimized
-            />
-          </a>
           <a
             href="https://facebook.com/Rohan.opts"
             target="_blank"
@@ -253,34 +216,10 @@ export default function GitHubShowcase() {
           <span className="h-px w-12 bg-accent"></span>
         </h3>
 
-        {/* Streak */}
-        <div className="glass-card p-6 hover-lift overflow-hidden">
-          <Image
-            src={`https://streak-stats.demolab.com?user=${username}&theme=dark&hide_border=true&background=00000000&stroke=39FF14&ring=39FF14&fire=39FF14&currStreakLabel=39FF14&sideLabels=ffffff&currStreakNum=ffffff&sideNums=ffffff&dates=888888`}
-            alt="GitHub Streak"
-            width={600}
-            height={200}
-            className="w-full h-auto"
-            unoptimized
-          />
-        </div>
-
-        {/* Trophies */}
-        <div className="glass-card p-6 hover-lift overflow-hidden flex justify-center">
-          <Image
-            src={`https://github-trophies.vercel.app/?username=${username}&theme=matrix&margin-w=10&row=1&column=6&no-frame=true&no-bg=true`}
-            alt="GitHub Trophies"
-            width={900}
-            height={150}
-            className="w-full h-auto max-w-4xl"
-            unoptimized
-          />
-        </div>
-
         {/* Contribution Graph */}
         <div className="glass-card p-6 hover-lift overflow-hidden">
           <Image
-            src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&custom_title=My%20GitHub%20Activity&bg_color=00000000&color=39FF14&line=39FF14&point=FFFFFF&area=true&hide_border=true&title_color=39FF14`}
+            src={`https://github-readme-activity-graph.vercel.app/graph?username=${username}&custom_title=My%20GitHub%20Activity&bg_color=00000000&color=238636&line=238636&point=238636&area=true&hide_border=true&title_color=238636`}
             alt="Contribution Graph"
             width={1000}
             height={300}

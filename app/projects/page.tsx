@@ -3,7 +3,7 @@
 import { ROHAN_DATA } from "@/lib/portfolio-data";
 import Image from "next/image";
 import { Github, ExternalLink, Award, Maximize2, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface ProjectItem {
   id: number;
@@ -12,7 +12,7 @@ interface ProjectItem {
   description: string;
   fullDescription: string;
   technologies: string[];
-  github: string;
+  github?: string;
   link?: string;
   image?: string;
   badge?: string;
@@ -38,6 +38,15 @@ export default function Projects() {
   const [previewProject, setPreviewProject] = useState<ProjectItem | null>(
     null
   );
+
+  useEffect(() => {
+    if (!previewProject) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPreviewProject(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [previewProject]);
 
   return (
     <div className="min-h-screen bg-background text-text-primary">
@@ -68,28 +77,31 @@ export default function Projects() {
             return (
               <div
                 key={project.id}
-                className="group overflow-hidden glass-card hover-lift animate-in fade-in slide-in-from-bottom duration-700 border-border hover:border-accent/50"
+                id={`project-${project.id}`}
+                className="group scroll-mt-24 overflow-hidden glass-card hover-lift animate-in fade-in slide-in-from-bottom duration-700 border-border hover:border-accent/50"
                 style={{ animationDelay: `${idx * 100}ms` }}
               >
                 <div className="flex flex-col lg:flex-row">
                   {/* Image Section — Full 16:10 Dashboard Viewport */}
-                  <div
+                  <button
+                    type="button"
                     onClick={() => setPreviewProject(project)}
+                    aria-label={`View ${project.title} full screen`}
                     className="relative aspect-[16/10] w-full lg:w-[46%] lg:self-stretch overflow-hidden bg-[#090d16] cursor-pointer border-b lg:border-b-0 lg:border-r border-border/60 flex items-center justify-center"
                   >
                     <Image
                       src={imgSrc}
                       alt={project.title}
                       fill
-                      unoptimized
+                      quality={90}
                       sizes="(max-width: 1024px) 100vw, 540px"
                       className="object-contain p-2 transition-transform duration-500 group-hover:scale-[1.02]"
                     />
-                    <div className="absolute bottom-3 right-3 rounded-md bg-black/80 border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 backdrop-blur-sm">
+                    <div className="absolute bottom-3 right-3 rounded-md on-dark bg-black/80 border border-white/15 px-2.5 py-1 font-mono text-[11px] text-white/90 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1.5 backdrop-blur-sm">
                       <Maximize2 className="h-3 w-3 text-accent" />
                       Inspect Full Screen
                     </div>
-                  </div>
+                  </button>
 
                   {/* Content Section */}
                   <div className="flex-1 p-8 lg:p-10">
@@ -143,21 +155,23 @@ export default function Projects() {
 
                     {/* Actions Bar */}
                     <div className="mt-8 flex flex-wrap items-center gap-4 pt-4 border-t border-border/50">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 rounded-lg bg-surface border border-border px-4 py-2 font-mono text-xs font-semibold text-text-primary hover:border-accent hover:text-accent transition-all"
-                      >
-                        <Github className="h-4 w-4" />
-                        Source Code
-                      </a>
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-2 rounded-lg bg-surface border border-border px-4 py-2 font-mono text-xs font-semibold text-text-primary hover:border-accent hover:text-accent transition-all"
+                        >
+                          <Github className="h-4 w-4" />
+                          Source Code
+                        </a>
+                      )}
                       {project.link && (
                         <a
                           href={project.link}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-semibold text-white hover:bg-accent-dark transition-all shadow-md shadow-accent/20"
+                          className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-xs font-semibold text-on-accent hover:bg-accent-dark hover:text-white transition-all shadow-md shadow-accent/20"
                         >
                           <ExternalLink className="h-4 w-4" />
                           Live Deployment
@@ -268,6 +282,9 @@ export default function Projects() {
       {/* Lightbox Modal for Full-Resolution Screenshot Inspection */}
       {previewProject && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${previewProject.title} screenshot`}
           onClick={() => setPreviewProject(null)}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 sm:p-8 backdrop-blur-md"
         >
@@ -301,8 +318,8 @@ export default function Projects() {
                 }
                 alt={previewProject.title}
                 fill
-                unoptimized
-                sizes="100vw"
+                quality={90}
+                sizes="(max-width: 1200px) 100vw, 1152px"
                 className="object-contain p-2"
               />
             </div>

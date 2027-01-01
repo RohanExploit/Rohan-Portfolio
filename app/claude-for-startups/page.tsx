@@ -102,7 +102,7 @@ export default function ClaudeForStartupsPage() {
               onClick={() => setActiveTab("preview")}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-sm font-semibold transition-all ${
                 activeTab === "preview"
-                  ? "bg-accent text-white shadow-lg shadow-accent/20"
+                  ? "bg-accent text-on-accent shadow-lg shadow-accent/20"
                   : "bg-surface border border-border text-text-secondary hover:text-text-primary"
               }`}
             >
@@ -112,7 +112,7 @@ export default function ClaudeForStartupsPage() {
               onClick={() => setActiveTab("details")}
               className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg font-mono text-sm font-semibold transition-all ${
                 activeTab === "details"
-                  ? "bg-accent text-white shadow-lg shadow-accent/20"
+                  ? "bg-accent text-on-accent shadow-lg shadow-accent/20"
                   : "bg-surface border border-border text-text-secondary hover:text-text-primary"
               }`}
             >

@@ -90,7 +90,7 @@ export function LivePdfViewer({
               onClick={() => setMode("stream")}
               className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                 mode === "stream"
-                  ? "bg-accent text-white shadow-sm"
+                  ? "bg-accent text-on-accent shadow-sm"
                   : "text-text-secondary hover:text-text-primary"
               }`}
             >
@@ -100,7 +100,7 @@ export function LivePdfViewer({
               onClick={() => setMode("native")}
               className={`px-2.5 py-1 rounded-md text-xs font-medium transition-all ${
                 mode === "native"
-                  ? "bg-accent text-white shadow-sm"
+                  ? "bg-accent text-on-accent shadow-sm"
                   : "text-text-secondary hover:text-text-primary"
               }`}
             >
@@ -147,7 +147,7 @@ export function LivePdfViewer({
           <a
             href={pdfUrl}
             download="Claude_for_Startups_Rohan_Gaikwad.pdf"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1 font-semibold text-white hover:bg-accent-dark transition-all shadow-sm"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1 font-semibold text-on-accent hover:bg-accent-dark hover:text-white transition-all shadow-sm"
           >
             <Download className="h-3.5 w-3.5" />
             <span>PDF</span>

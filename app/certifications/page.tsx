@@ -134,14 +134,6 @@ export default function Certifications() {
               <div
                 data-iframe-width="150"
                 data-iframe-height="270"
-                data-share-badge-id="8c81a506-7025-49ba-90a4-f76c51c46962"
-                data-share-badge-host="https://www.credly.com"
-              ></div>
-            </div>
-            <div className="glass-card p-6 flex items-center justify-center bg-white/5">
-              <div
-                data-iframe-width="150"
-                data-iframe-height="270"
                 data-share-badge-id="5b571c09-e5a0-481f-8693-d428d1c0a4e7"
                 data-share-badge-host="https://www.credly.com"
               ></div>
@@ -176,7 +168,7 @@ export default function Certifications() {
                 className="group glass-card p-8 hover-lift flex flex-col h-full border-accent/20 hover:border-accent"
               >
                 <div className="flex items-start gap-6">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white transition-all duration-300">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent/10 text-accent group-hover:bg-accent group-hover:text-on-accent transition-all duration-300">
                     <Award className="h-7 w-7" />
                   </div>
                   <div className="flex-1">

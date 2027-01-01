@@ -32,12 +32,13 @@ export default function Contact() {
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // Simulate form submission
+    // There is no mail backend, so hand the message to the visitor's own mail
+    // app. The fields stay filled in, in case no mail app opens.
+    const body = `${formState.message}\n\n${formState.name}\n${formState.email}`;
+    window.location.href = `mailto:${ROHAN_DATA.contact.email}?subject=${encodeURIComponent(
+      formState.subject
+    )}&body=${encodeURIComponent(body)}`;
     setSubmitted(true);
-    setTimeout(() => {
-      setFormState({ name: "", email: "", subject: "", message: "" });
-      setSubmitted(false);
-    }, 3000);
   };
 
   return (
@@ -281,16 +282,26 @@ export default function Contact() {
               {/* Submit Button */}
               <button
                 type="submit"
-                className="w-full rounded-lg border border-github-green bg-github-green px-6 py-3 font-mono font-semibold text-obsidian transition-all duration-300 hover:bg-github-green-dark hover:border-github-green-dark disabled:opacity-50"
-                disabled={submitted}
+                className="w-full rounded-lg border border-github-green bg-github-green px-6 py-3 font-mono font-semibold text-white transition-all duration-300 hover:bg-github-green-dark hover:border-github-green-dark"
               >
-                {submitted ? "Message Sent!" : "Send Message"}
+                Open in your email app
               </button>
 
               {submitted && (
-                <div className="rounded-lg border border-github-green/30 bg-github-green/10 p-4">
-                  <p className="text-sm text-github-green">
-                    Thank you! I&apos;ll get back to you as soon as possible.
+                <div
+                  role="status"
+                  className="rounded-lg border border-github-green/30 bg-github-green/10 p-4"
+                >
+                  <p className="text-sm text-text-primary">
+                    Your email app should now show this message. Press send
+                    there to finish. If nothing opened, write to{" "}
+                    <a
+                      href={`mailto:${ROHAN_DATA.contact.email}`}
+                      className="font-semibold underline"
+                    >
+                      {ROHAN_DATA.contact.email}
+                    </a>
+                    .
                   </p>
                 </div>
               )}
