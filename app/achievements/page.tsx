@@ -33,7 +33,7 @@ export default function Achievements() {
           <p className="font-mono text-sm text-accent uppercase tracking-widest font-bold">
             /achievements
           </p>
-          <h1 className="mt-2 font-mono text-5xl font-bold text-text-primary">
+          <h1 className="mt-2 font-mono text-4xl font-bold text-text-primary sm:text-5xl">
             Certifications & Trophies
           </h1>
           <p className="mt-6 text-xl text-text-secondary leading-relaxed max-w-2xl">
@@ -58,7 +58,7 @@ export default function Achievements() {
                   <div className="flex-shrink-0 text-accent bg-accent/10 h-14 w-14 rounded-2xl flex items-center justify-center">
                     {getTypeIcon(achievement.type)}
                   </div>
-                  <div className="flex-1">
+                  <div className="min-w-0 flex-1 break-words">
                     <h3 className="font-mono text-xl font-bold text-text-primary leading-tight group-hover:text-glow transition-all">
                       {achievement.title}
                     </h3>
@@ -94,7 +94,7 @@ export default function Achievements() {
                   <div className="flex-shrink-0 text-accent h-20 w-20 rounded-3xl bg-accent/5 flex items-center justify-center border border-accent/20 group-hover:bg-accent group-hover:text-on-accent transition-all duration-500">
                     {getTypeIcon(achievement.type)}
                   </div>
-                  <div className="flex-1 space-y-3">
+                  <div className="min-w-0 flex-1 space-y-3 break-words">
                     <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                       <h3 className="font-mono text-2xl font-bold text-text-primary">
                         {achievement.title}
