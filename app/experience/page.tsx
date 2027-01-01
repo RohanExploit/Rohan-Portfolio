@@ -3,7 +3,7 @@ import { Briefcase } from "lucide-react";
 import Image from "next/image";
 
 export const metadata = {
-  title: "Experience - Rohan Gaikwad",
+  title: "Experience",
   description: "Professional experience and career journey.",
 };
 
@@ -61,7 +61,7 @@ export default function Experience() {
                   <div className="flex gap-6">
                     {/* Icon */}
                     <div className="flex-shrink-0">
-                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent group-hover:bg-accent group-hover:text-white transition-all duration-500">
+                      <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-accent/20 bg-accent/10 text-accent group-hover:bg-accent group-hover:text-on-accent transition-all duration-500">
                         <Briefcase className="h-8 w-8" />
                       </div>
                     </div>

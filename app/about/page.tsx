@@ -5,7 +5,7 @@ import Image from "next/image";
 import GitHubShowcase from "../components/github-showcase";
 
 export const metadata = {
-  title: "About - Rohan Gaikwad",
+  title: "About",
   description:
     "Learn more about Rohan Gaikwad, a full-stack developer and AI enthusiast.",
 };
@@ -115,7 +115,10 @@ export default function About() {
 
         {/* CTA */}
         <div className="flex flex-wrap gap-6 items-center justify-center pt-10 border-t border-border">
-          <Link href="/projects" className="btn-primary">
+          <Link
+            href="/projects"
+            className="inline-flex items-center gap-2 rounded-lg bg-accent px-6 py-3 font-mono text-sm font-semibold text-on-accent transition-colors hover:bg-accent-dark hover:text-white hover:text-white"
+          >
             Explore My Work
             <ArrowRight className="h-4 w-4" />
           </Link>

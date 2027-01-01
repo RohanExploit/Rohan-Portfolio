@@ -3,7 +3,7 @@ import { Code2 } from "lucide-react";
 import { TechTimeline } from "@/app/components/tech-timeline";
 
 export const metadata = {
-  title: "Skills - Rohan Gaikwad",
+  title: "Skills",
   description: "Technical skills and expertise.",
 };
 

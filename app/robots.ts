@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: "*",
       allow: "/",
     },
-    sitemap: "https://rohangaikwad.in/sitemap.xml",
+    sitemap: "https://www.rohangaikwad.in/sitemap.xml",
   };
 }

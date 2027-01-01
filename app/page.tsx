@@ -35,7 +35,7 @@ export default function Home() {
                     alt="Rohan Gaikwad - Systems Architect & AI Engineer"
                     fill
                     priority
-                    unoptimized
+                    sizes="80px"
                     className="object-cover"
                   />
                 </div>
@@ -86,7 +86,7 @@ export default function Home() {
             <div className="mt-9 flex flex-wrap items-center gap-4">
               <Link
                 href="/projects"
-                className="group inline-flex items-center gap-2 rounded-md bg-cyan-wire px-5 py-3 text-sm font-semibold text-blueprint transition-transform hover:-translate-y-0.5"
+                className="group inline-flex items-center gap-2 on-dark rounded-md bg-cyan-wire px-5 py-3 text-sm font-semibold text-blueprint transition-transform hover:-translate-y-0.5"
               >
                 Explore All 9 Systems
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
@@ -162,14 +162,15 @@ export default function Home() {
                 </span>
               </div>
 
-              {/* Uncompressed Stage Photo */}
+              {/* Stage Photo */}
               <div className="relative aspect-[3/2] w-full overflow-hidden bg-black">
                 <Image
                   src="/yc-moss-sprint-winner.jpg"
                   alt="Y Combinator Fall 2026 x Moss Zero Latency Builder Sprint Bangalore - Runner Up Best Demo & Presentation"
                   fill
                   priority
-                  unoptimized
+                  quality={90}
+                  sizes="(max-width: 1023px) 100vw, 700px"
                   className="object-cover object-center"
                 />
               </div>
@@ -289,7 +290,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ---------------- Claude Impact Lab Mumbai 2026 Winner Banner (Full 2390x1576 Lossless PNG) ---------------- */}
+      {/* ---------------- Claude Impact Lab Mumbai 2026 Winner Banner ---------------- */}
       <section className="border-t border-border bg-gradient-to-b from-surface/60 via-background to-surface/30 py-20 sm:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <Reveal className="mb-10 text-center max-w-3xl mx-auto">
@@ -315,21 +316,20 @@ export default function Home() {
 
           <Reveal className="mx-auto max-w-6xl">
             <div className="overflow-hidden rounded-2xl border-2 border-amber-500/40 bg-blueprint shadow-2xl shadow-amber-500/10">
-              {/* Unobstructed, Uncompressed 2390x1576 Lossless PNG */}
+              {/* Winner photo, resized by next/image (the source file is 6.3 MB) */}
               <div className="relative aspect-[2390/1576] w-full overflow-hidden bg-black">
                 <Image
                   src="/claude-impact-lab-winner.png"
                   alt="Claude Impact Lab Mumbai 2026 Winner Ceremony Stage - Rohan Gaikwad and Team 2"
                   fill
-                  priority
-                  unoptimized
-                  sizes="100vw"
+                  quality={90}
+                  sizes="(max-width: 1200px) 100vw, 1152px"
                   className="object-contain"
                 />
               </div>
 
               {/* Clean Footer Strip Below Photo (No Blur Overlay Over Faces) */}
-              <div className="border-t border-border bg-black/90 p-5 sm:p-6">
+              <div className="on-dark border-t border-border bg-black/90 p-5 sm:p-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                   <div>
                     <div className="flex flex-wrap items-center gap-2 mb-1.5">
@@ -352,7 +352,7 @@ export default function Home() {
                   </div>
                   <div className="flex flex-wrap items-center gap-3">
                     <Link
-                      href="/projects"
+                      href="/projects#project-1"
                       className="inline-flex items-center gap-2 rounded-lg bg-amber-500 px-4 py-2.5 font-mono text-xs font-bold text-blueprint hover:bg-amber-400 transition-colors"
                     >
                       System Architecture
@@ -444,14 +444,14 @@ export default function Home() {
                 className="group flex flex-col overflow-hidden rounded-xl border border-border bg-surface/40 transition-all hover:border-cyan-wire/50 hover:shadow-xl hover:shadow-cyan-wire/5"
               >
                 <Link
-                  href="/projects"
+                  href={`/projects#project-${project.id}`}
                   className="relative aspect-[16/10] w-full overflow-hidden bg-[#090d16] border-b border-border/60 block"
                 >
                   <Image
                     src={project.image || "/projects/khoj.jpg"}
                     alt={project.title}
                     fill
-                    unoptimized
+                    quality={90}
                     sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     className="object-contain p-1.5 transition-transform duration-500 group-hover:scale-[1.03]"
                   />
@@ -478,15 +478,17 @@ export default function Home() {
 
                   <div className="mt-6 pt-4 border-t border-border/50 flex items-center justify-between gap-3">
                     <div className="flex items-center gap-3">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 font-mono text-xs text-text-secondary hover:text-cyan-wire transition-colors"
-                      >
-                        <Github className="h-3.5 w-3.5" />
-                        Code
-                      </a>
+                      {project.github && (
+                        <a
+                          href={project.github}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 font-mono text-xs text-text-secondary hover:text-cyan-wire transition-colors"
+                        >
+                          <Github className="h-3.5 w-3.5" />
+                          Code
+                        </a>
+                      )}
                       {project.link && (
                         <a
                           href={project.link}
@@ -500,7 +502,7 @@ export default function Home() {
                       )}
                     </div>
                     <Link
-                      href="/projects"
+                      href={`/projects#project-${project.id}`}
                       className="font-mono text-xs font-semibold text-cyan-wire hover:underline inline-flex items-center gap-1"
                     >
                       Specs <ArrowRight className="h-3 w-3" />

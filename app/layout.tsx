@@ -11,14 +11,14 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   themeColor: "#0d0d0d",
-  colorScheme: "dark",
+  colorScheme: "light dark",
   interactiveWidget: "resizes-content",
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://rohangaikwad.in/"),
+  metadataBase: new URL("https://www.rohangaikwad.in"),
   alternates: {
-    canonical: "/",
+    canonical: "./",
   },
   title: {
     default: "Rohan Gaikwad - Full-Stack Developer & AI Enthusiast",
@@ -39,31 +39,25 @@ export const metadata: Metadata = {
     "Docker",
   ],
   creator: "Rohan Gaikwad",
-  authors: [{ name: "Rohan Gaikwad", url: "https://rohangaikwad.in" }],
+  authors: [{ name: "Rohan Gaikwad", url: "https://www.rohangaikwad.in" }],
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: "https://rohangaikwad.in",
+    url: "./",
     siteName: "Rohan Gaikwad",
-    title: "Rohan Gaikwad - Full-Stack Developer & AI Enthusiast",
-    description:
-      "Full-stack developer and AI enthusiast with 1.5+ years of experience.",
     images: [
       {
         url: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/profile%20photo-IUkJLFFn1HXs8tLuGH52CML8IR36Pu.jpg",
-        width: 512,
-        height: 512,
+        width: 1280,
+        height: 1280,
         alt: "Rohan Gaikwad",
       },
     ],
   },
   twitter: {
-    card: "summary_large_image",
+    card: "summary",
     site: "@rohan_critic",
     creator: "@rohan_critic",
-    title: "Rohan Gaikwad - Full-Stack Developer & AI Enthusiast",
-    description:
-      "Full-stack developer and AI enthusiast with 1.5+ years of experience.",
     images: [
       "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/profile%20photo-IUkJLFFn1HXs8tLuGH52CML8IR36Pu.jpg",
     ],

@@ -2,7 +2,7 @@ import { ROHAN_DATA } from "@/lib/portfolio-data";
 import { Award, Trophy, Star, Zap } from "lucide-react";
 
 export const metadata = {
-  title: "Achievements - Rohan Gaikwad",
+  title: "Achievements",
   description: "Certifications, awards, and recognitions.",
 };
 
@@ -91,7 +91,7 @@ export default function Achievements() {
                   key={achievement.id}
                   className={`flex flex-col md:flex-row gap-8 glass-card p-8 transition-all duration-500 hover:border-accent group`}
                 >
-                  <div className="flex-shrink-0 text-accent h-20 w-20 rounded-3xl bg-accent/5 flex items-center justify-center border border-accent/20 group-hover:bg-accent group-hover:text-white transition-all duration-500">
+                  <div className="flex-shrink-0 text-accent h-20 w-20 rounded-3xl bg-accent/5 flex items-center justify-center border border-accent/20 group-hover:bg-accent group-hover:text-on-accent transition-all duration-500">
                     {getTypeIcon(achievement.type)}
                   </div>
                   <div className="flex-1 space-y-3">

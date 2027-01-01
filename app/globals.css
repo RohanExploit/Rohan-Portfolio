@@ -1,4 +1,3 @@
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap");
 @import "tailwindcss";
 
 @plugin '@tailwindcss/typography';
@@ -22,19 +21,21 @@
   --foreground: #0f172a;
   --text-primary: #0f172a;
   --text-secondary: #475569;
-  --text-tertiary: #94a3b8;
+  --text-tertiary: #64748b;
   --border: #e2e8f0;
   --border-subtle: #f1f5f9;
-  --accent: #38bdf8;
-  --accent-rgb: 56, 189, 248;
+  --accent: #0369a1;
+  --accent-rgb: 3, 105, 161;
+  --on-accent: #ffffff;
+  --cyan-wire: #0369a1;
   --accent-secondary: #238636;
   --accent-dark: #0d419d;
   --github-green: #238636;
   --github-green-dark: #1a7f37;
   --error: #ef4444;
   --success: #22c55e;
-  --warning: #f59e0b;
-  --info: #3b82f6;
+  --warning: #b45309;
+  --info: #2563eb;
 
   /* Card & Glass */
   --glass-bg: rgba(255, 255, 255, 0.7);
@@ -50,6 +51,13 @@
   --sh-property: #0550ae;
   --sh-entity: #8250df;
 
+  /* The 300/400 shades are written for dark surfaces. On white they are close
+     to invisible, so the light theme uses darker ones. */
+  --color-amber-300: #92400e;
+  --color-amber-400: #b45309;
+  --color-emerald-300: #065f46;
+  --color-emerald-400: #047857;
+
   --radius: 0.625rem;
 }
 
@@ -61,11 +69,13 @@
   --foreground: #ffffff;
   --text-primary: #ffffff;
   --text-secondary: #b0b0b0;
-  --text-tertiary: #808080;
+  --text-tertiary: #8f8f8f;
   --border: #2a2a2a;
   --border-subtle: #1f1f1f;
   --accent: #38bdf8;
   --accent-rgb: 56, 189, 248;
+  --on-accent: #0b1017;
+  --cyan-wire: #38bdf8;
   --accent-secondary: #238636;
   --accent-dark: #0d419d;
   --github-green: #238636;
@@ -90,6 +100,18 @@
   --sh-entity: #ffd700;
 }
 
+/* Bright shades for the dark theme, and for panels that stay dark in the light
+   theme (photo captions, buttons with dark text). */
+.dark,
+.on-dark {
+  --accent: #38bdf8;
+  --cyan-wire: #38bdf8;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -97,15 +119,21 @@
   --color-surface-alt: var(--surface-alt);
   --color-text-primary: var(--text-primary);
   --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
   --color-border: var(--border);
   --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-on-accent: var(--on-accent);
   --color-accent-secondary: var(--accent-secondary);
   --color-github-green: var(--github-green);
+  --color-github-green-dark: var(--github-green-dark);
+  --color-warning: var(--warning);
   --color-info: var(--info);
-  --color-cyan-wire: #38bdf8;
+  --color-cyan-wire: var(--cyan-wire);
   --color-amber-signal: #f5a623;
   --color-blueprint: #0b1017;
 
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
   --font-display: var(--font-space-grotesk), var(--font-inter), sans-serif;
 
   --radius-lg: var(--radius);

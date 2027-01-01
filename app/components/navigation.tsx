@@ -3,13 +3,22 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Download } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { ROHAN_DATA } from "@/lib/portfolio-data";
 import { ThemeToggle } from "./theme-toggle";
 
 export function Navigation() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setIsOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [isOpen]);
 
   const navItems = [
     { href: "/", label: "Home", icon: "◆" },
@@ -36,19 +45,19 @@ export function Navigation() {
           {/* Logo */}
           <Link
             href="/"
-            className="flex items-center gap-2 font-mono text-xl font-bold hover:opacity-80 transition-opacity"
+            className="flex shrink-0 items-center gap-2 font-mono text-xl font-bold hover:opacity-80 transition-opacity"
           >
             <span className="text-accent">&lt;RG</span>
             <span className="text-text-primary">/&gt;</span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex md:items-center md:space-x-8">
+          <div className="hidden xl:flex xl:items-center xl:gap-5">
             {navItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
-                className={`font-mono text-sm font-medium transition-colors ${
+                className={`whitespace-nowrap font-mono text-[13px] font-medium tracking-tight transition-colors ${
                   isActive(item.href)
                     ? "text-accent"
                     : "text-text-secondary hover:text-accent"
@@ -61,7 +70,7 @@ export function Navigation() {
               href={ROHAN_DATA.contact.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-dark"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-sm font-semibold text-on-accent transition-all duration-300 hover:bg-accent-dark hover:text-white"
             >
               <Download className="h-4 w-4" />
               Resume
@@ -72,12 +81,14 @@ export function Navigation() {
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="flex items-center gap-4 md:hidden">
+          <div className="flex items-center gap-4 xl:hidden">
             <ThemeToggle />
             <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-1 rounded-md hover:bg-surface-alt transition-colors"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
+              aria-controls="mobile-menu"
             >
               {isOpen ? (
                 <X className="h-6 w-6 text-accent" />
@@ -90,7 +101,10 @@ export function Navigation() {
 
         {/* Mobile Navigation */}
         {isOpen && (
-          <div className="flex flex-col gap-2 border-t border-border py-4 md:hidden">
+          <div
+            id="mobile-menu"
+            className="flex flex-col gap-2 border-t border-border py-4 xl:hidden"
+          >
             {navItems.map((item) => (
               <Link
                 key={item.href}
@@ -110,7 +124,7 @@ export function Navigation() {
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setIsOpen(false)}
-              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-sm font-semibold text-white transition-all duration-300 hover:bg-accent-dark"
+              className="inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-2 font-mono text-sm font-semibold text-on-accent transition-all duration-300 hover:bg-accent-dark hover:text-white"
             >
               <Download className="h-4 w-4" />
               Resume

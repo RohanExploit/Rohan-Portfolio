@@ -55,7 +55,7 @@ export const ROHAN_DATA = {
         "DPDP Act 2023",
         "Docker",
       ],
-      github: "https://github.com/RohanExploit",
+      // No public repo yet. Add `github` here when there is one.
       image: "/projects/khoj.jpg",
       badge: "1st Place Winner · Claude Impact Lab Mumbai 2026",
       features: [
@@ -86,7 +86,8 @@ export const ROHAN_DATA = {
         "Render",
       ],
       github: "https://github.com/RohanExploit/adaptive-market",
-      link: "https://adaptive-market-frontend.onrender.com",
+      // Demo is down: add `link: "https://adaptive-market-frontend.onrender.com"`
+      // back once it loads.
       image: "/projects/adaptive-market.jpg",
       badge: "Winning Submission · HackWithHyderabad 3.0",
       features: [
@@ -180,7 +181,8 @@ export const ROHAN_DATA = {
         "Vercel",
       ],
       github: "https://github.com/RohanExploit/ckd-digital-twin",
-      link: "https://ckd-digital-twin.vercel.app",
+      // Demo never finishes loading: add `link: "https://ckd-digital-twin.vercel.app"`
+      // back once its backend runs.
       image: "/projects/ckd-digital-twin.jpg",
       badge: "Live in Production · Team Hare",
       features: [
